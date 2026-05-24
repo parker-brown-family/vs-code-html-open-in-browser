@@ -1,0 +1,73 @@
+{
+  "name": "vs-code-open-in-browser",
+  "displayName": "Open in Browser",
+  "description": "Right-click any HTML file in the Explorer and open it directly in your default (or configured) web browser.",
+  "version": "0.1.0",
+  "publisher": "parker-brown-family",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/parker-brown-family/vs-code-html-open-in-browser"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "browser",
+    "html",
+    "open",
+    "preview"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "openInBrowser.openFile",
+        "title": "Open in Browser"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "openInBrowser.openFile",
+          "when": "resourceExtname == .html || resourceExtname == .xhtml",
+          "group": "navigation@10"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "openInBrowser.openFile",
+          "when": "resourceExtname == .html || resourceExtname == .xhtml",
+          "group": "navigation@10"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Open in Browser",
+      "properties": {
+        "openInBrowser.browserPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to a specific browser executable. Leave empty to use the OS default browser."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.3.0"
+  }
+}
